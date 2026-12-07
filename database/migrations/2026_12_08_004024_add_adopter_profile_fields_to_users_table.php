@@ -26,13 +26,11 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn([
                 'phone',
-                'nik',
                 'occupation',
                 'housing_type',
                 'pet_experience',
                 'address',
                 'avatar',
-                'ktp_image',
                 'is_verified_adopter',
             ]);
         });
