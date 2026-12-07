@@ -33,9 +33,14 @@
                 required autofocus class="w-full text-sm">
         </div>
 
-        <!-- Password dengan Ikon Mata -->
+        <!-- Password dengan Ikon Mata & Tautan Lupa Sandi -->
         <div x-data="{ show: false }">
-            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Password</label>
+            <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-semibold text-stone-700">Password</label>
+                <a href="{{ route('password.request') }}" class="text-xs font-semibold text-rose-500 hover:text-rose-600 hover:underline">
+                    Lupa sandi?
+                </a>
+            </div>
             <div class="relative">
                 <input :type="show ? 'text' : 'password'" name="password"
                     placeholder="Masukkan password Anda"

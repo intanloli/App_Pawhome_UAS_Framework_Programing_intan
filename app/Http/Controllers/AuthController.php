@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
 use Spatie\Permission\Models\Role;
 
 class AuthController extends Controller
@@ -99,5 +100,60 @@ class AuthController extends Controller
 
         return redirect()->route('home')
             ->with('success', 'Anda telah keluar dari akun.');
+    }
+
+    public function showForgotPassword()
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function sendResetToken(Request $request)
+    {
+        $request->validate([
+            'email' => ['required', 'email', 'exists:users,email'],
+        ], [
+            'email.exists' => 'Email tersebut tidak terdaftar di sistem PawHome.',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+        $token = Password::createToken($user);
+
+        return redirect()->route('password.reset', [
+            'token' => $token,
+            'email' => $user->email,
+        ])->with('success', 'Akun ditemukan! Silakan buat kata sandi baru Anda.');
+    }
+
+    public function showResetPassword(Request $request, string $token)
+    {
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => $request->query('email'),
+        ]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token' => ['required'],
+            'email' => ['required', 'email', 'exists:users,email'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ], [
+            'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
+            'password.min' => 'Password baru minimal 6 karakter.',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+
+        if (!Password::tokenExists($user, $request->token)) {
+            return back()->withErrors(['email' => 'Token reset sandi tidak valid atau sudah kedaluwarsa.']);
+        }
+
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        Password::deleteToken($user);
+
+        return redirect()->route('login')->with('success', 'Password berhasil diperbarui! Silakan login dengan password baru.');
     }
 }
