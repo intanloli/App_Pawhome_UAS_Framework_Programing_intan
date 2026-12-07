@@ -5,11 +5,11 @@
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
     <div>
         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider paw-badge-rose border px-3.5 py-1 rounded-full mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Verifikasi Identitas & Anti-Scam
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Verifikasi Akun & Kelayakan Hunian
         </span>
         <h1 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Pengaturan & Verifikasi Akun</h1>
         <p class="text-xs sm:text-sm text-stone-700 mt-1">
-            Lengkapi identitas asli dan kelayakan tempat tinggal untuk membuktikan keseriusan adopsi serta mempercepat proses persetujuan shelter.
+            Lengkapi kontak aktif, akun media sosial, dan foto area tempat tinggal untuk membuktikan keseriusan adopsi tanpa perlu mengunggah dokumen sensitif.
         </p>
     </div>
     <a href="{{ route('home') }}"
@@ -44,9 +44,9 @@
                 </div>
                 <p class="text-[13px] text-stone-700 mt-1 leading-relaxed max-w-2xl">
                     @if($user->is_verified_adopter)
-                    Identitas KTP, kontak aktif, dan informasi hunian Anda sudah tersimpan. Pengurus shelter dapat memprioritaskan pengajuan adopsi Anda.
+                    Akun media sosial aktif, kontak WhatsApp, dan foto area tempat tinggal Anda sudah tersimpan. Pengurus shelter dapat memprioritaskan pengajuan adopsi Anda.
                     @else
-                    Demi mencegah akun palsu dan penelantaran satwa, lengkapi seluruh kolom identitas dan unggah foto kartu identitas di bawah ini.
+                    Demi mencegah akun palsu dan memastikan hewan mendapat tempat tinggal yang aman, lengkapi data diri, media sosial aktif, dan foto area rumah/kandang di bawah ini.
                     @endif
                 </p>
             </div>
@@ -70,7 +70,7 @@
     </div>
 </div>
 
-<!-- 3. Grid 2 Kolom: Kartu Akun & Password (Kiri) + Form Identitas Anti-Scam (Kanan) -->
+<!-- 3. Grid 2 Kolom: Kartu Akun & Password (Kiri) + Form Identitas & Hunian (Kanan) -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
     <!-- Kolom Kiri -->
@@ -97,14 +97,18 @@
                     <span class="font-bold text-stone-900">{{ $user->phone ?: 'Belum diisi' }}</span>
                 </div>
                 <div class="flex items-center justify-between">
-                    <span class="text-stone-600">Status KTP</span>
+                    <span class="text-stone-600">Media Sosial</span>
+                    <span class="font-bold text-stone-900">{{ $user->nik ?: 'Belum diisi' }}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-stone-600">Foto Area Rumah</span>
                     <span class="font-bold {{ $user->ktp_image ? 'text-[#3a6b2e]' : 'text-[#b5385e]' }}">
                         {{ $user->ktp_image ? '✓ Terunggah' : 'Belum diunggah' }}
                     </span>
                 </div>
                 <div class="flex items-center justify-between">
-                    <span class="text-stone-600">Hunian</span>
-                    <span class="font-bold text-stone-900">{{ $user->housing_type ?: 'Belum diisi' }}</span>
+                    <span class="text-stone-600">Jenis Hunian</span>
+                    <span class="font-bold text-stone-900 truncate max-w-[150px]">{{ $user->housing_type ?: 'Belum diisi' }}</span>
                 </div>
             </div>
         </div>
@@ -153,15 +157,15 @@
         </div>
     </div>
 
-    <!-- Kolom Kanan: Formulir Verifikasi Identitas & Kelayakan Hunian -->
+    <!-- Kolom Kanan: Formulir Data Diri & Kelayakan Hunian -->
     <div class="lg:col-span-8 paw-card rounded-2xl border-2 p-6 sm:p-8 shadow-md shadow-stone-900/5">
         <div class="flex items-center gap-3 pb-4 mb-6 border-b border-[#ead5dc]">
             <span class="w-10 h-10 rounded-xl paw-btn-matcha flex items-center justify-center shadow-2xs">
-                <i data-lucide="id-card" class="w-5 h-5"></i>
+                <i data-lucide="home" class="w-5 h-5"></i>
             </span>
             <div>
-                <h2 class="font-display text-xl font-bold text-stone-900">Data Identitas & Kelayakan Calon Pengadopsi</h2>
-                <p class="text-xs text-stone-600">Data ini digunakan pengurus shelter untuk memastikan akun asli dan bukan penipuan.</p>
+                <h2 class="font-display text-xl font-bold text-stone-900">Data Diri & Kelayakan Calon Pengadopsi</h2>
+                <p class="text-xs text-stone-600">Digunakan pengurus shelter untuk memastikan akun asli dan lingkungan rumah aman bagi hewan.</p>
             </div>
         </div>
 
@@ -171,7 +175,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block font-bold text-stone-800 mb-1.5">Nama Lengkap (Sesuai KTP) <span class="text-rose-600">*</span></label>
+                    <label class="block font-bold text-stone-800 mb-1.5">Nama Lengkap <span class="text-rose-600">*</span></label>
                     <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full text-xs font-semibold">
                     @error('name')
                     <p class="text-rose-700 font-bold mt-1">{{ $message }}</p>
@@ -179,9 +183,9 @@
                 </div>
 
                 <div>
-                    <label class="block font-bold text-stone-800 mb-1.5">Nomor Induk Kependudukan (NIK 16 Digit) <span class="text-rose-600">*</span></label>
-                    <input type="text" name="nik" maxlength="16" value="{{ old('nik', $user->nik) }}"
-                        placeholder="Contoh: 7106012345670001" required class="w-full text-xs font-mono font-semibold">
+                    <label class="block font-bold text-stone-800 mb-1.5">Username Media Sosial Aktif (IG / TikTok) <span class="text-rose-600">*</span></label>
+                    <input type="text" name="nik" maxlength="20" value="{{ old('nik', $user->nik) }}"
+                        placeholder="Contoh: @intanjelita" required class="w-full text-xs font-semibold">
                     @error('nik')
                     <p class="text-rose-700 font-bold mt-1">{{ $message }}</p>
                     @enderror
@@ -199,7 +203,7 @@
                 <div>
                     <label class="block font-bold text-stone-800 mb-1.5">Pekerjaan / Sumber Penghasilan <span class="text-rose-600">*</span></label>
                     <input type="text" name="occupation" value="{{ old('occupation', $user->occupation) }}"
-                        placeholder="Contoh: Karyawan Swasta, Wirausaha, Dosen..." required class="w-full text-xs font-semibold">
+                        placeholder="Contoh: Karyawan Swasta, Wirausaha, Mahasiswa..." required class="w-full text-xs font-semibold">
                     @error('occupation')
                     <p class="text-rose-700 font-bold mt-1">{{ $message }}</p>
                     @enderror
@@ -255,7 +259,7 @@
                 @enderror
             </div>
 
-            <!-- Upload Foto Profil & Foto KTP -->
+            <!-- Upload Foto Profil & Foto Area Rumah -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div class="bg-[#fdf2f5] p-4 rounded-2xl border border-[#f2d0da] space-y-2">
                     <label class="block font-bold text-stone-800">Foto Profil Diri (Opsional)</label>
@@ -268,19 +272,19 @@
 
                 <div class="bg-[#edf6e8] p-4 rounded-2xl border border-[#c5e0b8] space-y-2">
                     <label class="block font-bold text-stone-800">
-                        Foto KTP / Kartu Identitas <span class="text-rose-600">{{ $user->ktp_image ? '' : '*' }}</span>
+                        Foto Area Rumah / Halaman / Kandang <span class="text-rose-600">{{ $user->ktp_image ? '' : '*' }}</span>
                     </label>
                     <input type="file" name="ktp_image" accept="image/*" class="w-full text-xs bg-white p-2 rounded-xl border border-[#c5e0b8]">
                     @if($user->ktp_image)
                     <div class="flex items-center justify-between pt-1">
-                        <span class="text-[11px] font-bold text-[#3a6b2e]">✓ Dokumen KTP sudah tersimpan</span>
+                        <span class="text-[11px] font-bold text-[#3a6b2e]">✓ Foto area rumah sudah tersimpan</span>
                         <a href="{{ asset('storage/' . $user->ktp_image) }}" target="_blank"
                             class="text-[11px] font-extrabold underline text-[#3a6b2e]">
-                            Lihat File
+                            Lihat Foto
                         </a>
                     </div>
                     @else
-                    <p class="text-[11px] text-stone-600">Wajib diunggah untuk validasi keaslian akun pengadopsi.</p>
+                    <p class="text-[11px] text-stone-600">Unggah foto teras, halaman, atau area kandang sebagai bukti kesiapan hunian.</p>
                     @endif
                     @error('ktp_image')
                     <p class="text-rose-700 font-bold">{{ $message }}</p>
@@ -291,7 +295,7 @@
             <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#ead5dc]">
                 <p class="text-[11px] text-stone-600 flex items-center gap-1.5">
                     <i data-lucide="shield" class="w-4 h-4 text-[#5b944b] shrink-0"></i>
-                    <span>Data NIK dan foto identitas dijaga kerahasiaannya & hanya diakses pengurus shelter.</span>
+                    <span>Privasi terjaga tanpa unggah KTP online; identitas fisik cukup ditunjukkan saat penjemputan di shelter.</span>
                 </p>
                 <button type="submit"
                     class="w-full sm:w-auto inline-flex items-center justify-center gap-2 paw-btn-matcha font-extrabold px-6 py-3 rounded-xl text-xs shadow-sm transition">

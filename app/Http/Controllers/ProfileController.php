@@ -38,7 +38,7 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'name'           => ['required', 'string', 'max:255'],
             'phone'          => ['required', 'string', 'max:25'],
-            'nik'            => ['required', 'digits:16'],
+            'nik'            => ['required', 'string', 'max:20'],
             'occupation'     => ['required', 'string', 'max:100'],
             'housing_type'   => ['required', 'string', 'max:100'],
             'pet_experience' => ['required', 'string', 'max:100'],
@@ -46,8 +46,9 @@ class ProfileController extends Controller
             'avatar'         => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'ktp_image'      => [$user->ktp_image ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
         ], [
-            'nik.digits'         => 'NIK wajib terdiri dari 16 digit angka sesuai KTP.',
-            'ktp_image.required' => 'Foto KTP / kartu identitas wajib diunggah untuk verifikasi anti-scam.',
+            'nik.required'       => 'Username media sosial aktif wajib diisi untuk verifikasi keaslian akun.',
+            'nik.max'            => 'Username media sosial maksimal 20 karakter (contoh: @username).',
+            'ktp_image.required' => 'Foto area rumah / halaman / kandang wajib diunggah untuk verifikasi kelayakan tempat tinggal.',
         ]);
 
         if ($request->hasFile('avatar')) {
@@ -61,14 +62,14 @@ class ProfileController extends Controller
             if ($user->ktp_image) {
                 Storage::disk('public')->delete($user->ktp_image);
             }
-            $validated['ktp_image'] = $request->file('ktp_image')->store('ktp', 'public');
+            $validated['ktp_image'] = $request->file('ktp_image')->store('housing', 'public');
         }
 
         $validated['is_verified_adopter'] = true;
 
         $user->update($validated);
 
-        return back()->with('success', 'Profil & dokumen identitas berhasil diperbarui. Akun Anda kini berstatus Terverifikasi Asli!');
+        return back()->with('success', 'Profil, akun media sosial, dan foto kelayakan hunian berhasil diperbarui. Akun Anda kini berstatus Terverifikasi Asli!');
     }
 
     public function updatePassword(Request $request)
