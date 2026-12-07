@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Admin PawHome",
+    "email": "admin@gmail.com",
+    "password": "admin123",
+    "role": "admin"
+  },
+  {
+    "name": "Rina",
+    "email": "rina@gmail.com",
+    "password": "password123",
+    "role": "user"
+  },
+  {
+    "name": "Intan Loli",
+    "email": "user@pawhome.com",
+    "password": "Loli123",
+    "role": "user"
+  },
+  {
+    "name": "Elicia",
+    "email": "elicia@gmail.com",
+    "password": "password123",
+    "role": "user"
+  },
+  {
+    "name": "Sinta Tumbo",
+    "email": "sinta@gmail.com",
+    "password": "password123",
+    "role": "user"
+  },
+  {
+    "name": "Kevin Sambo",
+    "email": "kevin@gmail.com",
+    "password": "password123",
+    "role": "user"
+  },
+  {
+    "name": "Intan Jelita",
+    "email": "intan@gmail.com",
+    "password": "password123",
+    "role": "user"
+  },
+  {
+    "name": "Andre Datuela",
+    "email": "andre@gmail.com",
+    "password": "password123",
+    "role": "user"
+  },
+  {
+    "name": "Selmi Sagita",
+    "email": "selmi@gmail.com",
+    "password": "password123",
+    "role": "user"
+  },
+  {
+    "name": "Adelia Anggel",
+    "email": "adelia@gmail.com",
+    "password": "password123",
+    "role": "user"
+  }
+]
