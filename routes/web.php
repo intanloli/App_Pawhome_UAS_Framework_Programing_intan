@@ -46,4 +46,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('categories', CategoryController::class)->only(['index', 'store', 'destroy']);
     Route::get('/adoptions', [AdoptionController::class, 'adminIndex'])->name('adoptions.index');
     Route::patch('/adoptions/{adoption}/status', [AdoptionController::class, 'updateStatus'])->name('adoptions.updateStatus');
+
+    // lupa sandi 
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetToken'])->name('password.email');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
