@@ -14,6 +14,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('pet_id')->nullable()->constrained('pets')->nullOnDelete();
             $table->string('title')->nullable();
+            $table->text('story')->nullable();
             $table->string('condition')->nullable();
             $table->text('caption')->nullable();
             $table->text('notes')->nullable();
