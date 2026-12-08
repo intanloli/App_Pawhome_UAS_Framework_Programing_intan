@@ -53,7 +53,12 @@ class AdoptionController extends Controller
             'reason' => 'required|string|max:1000',
         ]);
 
-        $code = 'ADP-' . date('Y') . '-' . str_pad(Adoption::count() + 1, 3, '0', STR_PAD_LEFT);
+        // Buat kode pengajuan unik berdasarkan ID tertinggi agar tidak bentrok
+        $nextNumber = (Adoption::max('id') ?? 0) + 1;
+        do {
+            $code = 'ADP-' . date('Y') . '-' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
+            $nextNumber++;
+        } while (Adoption::where('adoption_code', $code)->exists());
 
         Adoption::create([
             'adoption_code' => $code,
