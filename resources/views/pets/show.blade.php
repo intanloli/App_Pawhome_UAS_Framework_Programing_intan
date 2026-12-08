@@ -1,18 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- Header Banner & Breadcrumb Khas PawHome -->
-<div class="bg-gradient-to-r from-amber-600 to-orange-500 rounded-3xl p-6 md:p-8 text-white mb-8 shadow-md">
-    <nav class="flex items-center gap-2 text-xs text-amber-100 mb-2">
-        <a href="{{ route('home') }}" class="hover:underline">Home</a>
-        <span>/</span>
-        <a href="{{ route('home', ['category' => $pet->category->slug]) }}" class="hover:underline">{{ $pet->category->name }}</a>
-        <span>/</span>
-        <span class="text-white font-semibold">{{ $pet->name }}</span>
-    </nav>
-    <h1 class="text-2xl md:text-3xl font-extrabold">{{ $pet->name }} — {{ $pet->breed }}</h1>
-</div>
-
 <!-- Konten Utama 2 Kolom -->
 <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 md:p-8 mb-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
