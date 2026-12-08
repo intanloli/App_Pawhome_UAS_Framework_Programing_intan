@@ -85,8 +85,31 @@
                 <p class="text-sm text-stone-600 leading-relaxed">{{ $pet->description }}</p>
             </div>
 
-            <!-- Tombol Hubungi WhatsApp + Pengajuan Resmi -->
-            @if($pet->status === 'Tersedia')
+            <!-- BAGIAN YANG DIUBAH: Pembedaan Tampilan Admin vs Pengadopsi -->
+            @if(auth()->check() && auth()->user()->hasRole('admin'))
+            <div class="mt-6 pt-6 border-t border-stone-200">
+                <div class="p-6 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold uppercase tracking-wide">Mode Admin</span>
+                        <h3 class="text-base font-extrabold text-stone-900">Panel Kontrol Pengurus Shelter</h3>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                        Anda sedang melihat profil <strong>{{ $pet->name }}</strong> sebagai <strong>Admin PawHome</strong>. Formulir pengajuan adopsi dinonaktifkan untuk akun pengurus shelter.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="{{ route('admin.pets.edit', $pet) }}"
+                            class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Data Hewan Ini
+                        </a>
+                        <a href="{{ route('admin.adoptions.index') }}"
+                            class="inline-flex items-center gap-1.5 bg-white border border-stone-200 hover:bg-stone-50 text-stone-700 font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition">
+                            <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> Verifikasi Pengajuan Adopsi
+                        </a>
+                    </div>
+                </div>
+            </div>
+            @elseif($pet->status === 'Tersedia')
+            <!-- Tombol Hubungi WhatsApp + Pengajuan Resmi (Untuk Pengunjung & User) -->
             <div class="pt-2 flex flex-wrap gap-3">
                 @auth
                 @php

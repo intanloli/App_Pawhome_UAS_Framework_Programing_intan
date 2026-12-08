@@ -49,12 +49,12 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
+            'email' => 'required|email:rfc,dns|max:255|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format alamat email tidak valid.',
+            'email.email' => 'Alamat email tidak valid atau domain email tidak aktif.',
             'email.unique' => 'Email ini sudah terdaftar, silakan langsung login.',
             'password.required' => 'Password wajib diisi.',
             'password.min' => 'Password minimal harus 6 karakter.',
@@ -83,10 +83,9 @@ class AuthController extends Controller
                     ->subject('Selamat Datang di PawHome! Terima Kasih Sudah Mendaftar');
             });
         } catch (\Throwable $e) {
-            // Abaikan jika SMTP belum dikonfigurasi
+            // Abaikan jika SMTP sedang gangguan
         }
 
-        // Alihkan ke halaman login dengan notif sukses & email terisi otomatis
         return redirect()->route('login')
             ->with('success', 'Akun berhasil didaftarkan! Silakan login menggunakan akun yang baru Anda buat.')
             ->with('registered_email', $user->email);
@@ -110,18 +109,53 @@ class AuthController extends Controller
     public function sendResetToken(Request $request)
     {
         $request->validate([
-            'email' => ['required', 'email', 'exists:users,email'],
+            'email' => ['required', 'email:rfc,dns', 'exists:users,email'],
         ], [
+            'email.email' => 'Format email tidak valid atau domain email tidak aktif.',
             'email.exists' => 'Email tersebut tidak terdaftar di sistem PawHome.',
         ]);
 
         $user = User::where('email', $request->email)->first();
         $token = Password::createToken($user);
-
-        return redirect()->route('password.reset', [
+        $resetUrl = route('password.reset', [
             'token' => $token,
             'email' => $user->email,
-        ])->with('success', 'Akun ditemukan! Silakan buat kata sandi baru Anda.');
+        ]);
+
+        try {
+            $htmlContent = "
+                <div style='font-family: Arial, sans-serif; max-width: 520px; margin: auto; padding: 24px; border: 1px solid #e7e5e4; border-radius: 16px; background-color: #ffffff;'>
+                    <h2 style='color: #d97706; margin-bottom: 8px;'>PawHome Animal Shelter</h2>
+                    <h3 style='color: #1c1917; margin-top: 0;'>Verifikasi Reset Kata Sandi</h3>
+                    <p style='color: #57534e; font-size: 14px;'>Halo <strong>{$user->name}</strong>,</p>
+                    <p style='color: #57534e; font-size: 14px; line-height: 1.6;'>
+                        Kami menerima permintaan untuk mengatur ulang kata sandi akun PawHome Anda. Klik tombol verifikasi di bawah ini untuk membuat kata sandi baru:
+                    </p>
+                    <div style='margin: 24px 0; text-align: center;'>
+                        <a href='{$resetUrl}' style='background-color: #d97706; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 14px; display: inline-block;'>
+                            Reset Password Sekarang
+                        </a>
+                    </div>
+                    <p style='color: #78716c; font-size: 12px; line-height: 1.5;'>
+                        Jika tombol tidak dapat diklik, salin dan buka tautan berikut di browser Anda:<br>
+                        <a href='{$resetUrl}' style='color: #d97706; word-break: break-all;'>{$resetUrl}</a>
+                    </p>
+                    <hr style='border: none; border-top: 1px solid #f5f5f4; margin: 20px 0;'>
+                    <p style='color: #a8a29e; font-size: 11px;'>Abaikan email ini jika Anda tidak merasa melakukan permintaan reset kata sandi.</p>
+                </div>
+            ";
+
+            Mail::html($htmlContent, function ($message) use ($user) {
+                $message->to($user->email)
+                    ->subject('Verifikasi Reset Sandi Akun PawHome');
+            });
+
+            return back()->with('success', 'Tautan verifikasi reset sandi telah dikirim ke email ' . $user->email . '. Silakan periksa Kotak Masuk atau folder Spam Anda!');
+        } catch (\Throwable $e) {
+            return back()->withErrors([
+                'email' => 'Gagal mengirim email verifikasi: ' . $e->getMessage(),
+            ]);
+        }
     }
 
     public function showResetPassword(Request $request, string $token)
